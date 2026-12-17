@@ -1,0 +1,725 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Amna Humair — Resume</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Raleway:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    html {
+      font-size: 14.8px;
+    }
+
+    body {
+      font-family: 'Raleway', sans-serif;
+      background: #E5E7EB;
+      color: #101A31;
+      line-height: 1.5;
+      padding: 30px 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .page {
+      width: 210mm;
+      min-height: 297mm;
+      background: #FFFFFF;
+      padding: 18mm 16mm;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
+      position: relative;
+      page-break-after: always;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* ============================================================
+       HEADER — CENTERED
+       ============================================================ */
+    .resume-header {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      margin-bottom: 1.4rem;
+      padding-bottom: 0.9rem;
+      border-bottom: 2px solid #FF8308;
+    }
+
+    .header-right {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      width: 100%;
+    }
+
+    .name-title {
+      font-size: 2.4rem;
+      font-weight: 800;
+      color: #FF8308;
+      letter-spacing: -0.02em;
+    }
+
+    .role-title {
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: #101A31;
+      letter-spacing: 0.2px;
+      margin-top: 0.1rem;
+    }
+
+    /* ===== CONTACT ROW — ONE LINE ===== */
+    .contact-row {
+      display: flex;
+      flex-wrap: nowrap;
+      justify-content: center;
+      align-items: center;
+      gap: 0 1.1rem;
+      margin-top: 0.7rem;
+      font-size: 0.72rem;
+      white-space: nowrap;
+    }
+
+    .contact-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      color: #FF8308;
+      font-weight: 500;
+      text-decoration: none;
+      transition: color 0.2s ease;
+    }
+
+    .contact-item .link-text {
+      border-bottom: 0.5px dotted #FF8308;
+      padding-bottom: 1px;
+      transition: text-shadow 0.3s ease;
+    }
+
+    .contact-item:hover {
+      color: #FF8308;
+    }
+
+    .contact-item:hover .link-text {
+      border-bottom: 0.5px dotted #FF8308;
+    }
+
+    .contact-item:hover .icon-svg {
+      color: #FF8308;
+    }
+
+    .contact-item .icon-svg {
+      flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 14px;
+      height: 14px;
+      color: #101A31;
+      text-decoration: none;
+    }
+
+    .contact-item .icon-svg svg {
+      width: 14px;
+      height: 14px;
+      display: block;
+      fill: currentColor;
+      text-decoration: none;
+    }
+
+    /* ============================================================
+       SECTIONS
+       ============================================================ */
+    .section {
+      margin-bottom: 1.2rem;
+    }
+
+    .section-title {
+      font-size: 0.85rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      color: #FF8308;
+      border-bottom: 1px solid #E5E7EB;
+      padding-bottom: 4px;
+      margin-bottom: 0.7rem;
+    }
+
+    .summary-text {
+      font-size: 0.82rem;
+      line-height: 1.7;
+      color: #2c3a5c;
+      text-align: justify;
+    }
+
+    .summary-text strong {
+      color: #101A31;
+    }
+
+    /* ============================================================
+       COMPETENCIES - 3 COLUMN
+       ============================================================ */
+    .competencies-3col {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 1.5rem 2rem;
+      margin-top: 0.3rem;
+    }
+
+    .competency-col .competency-header {
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: #101A31;
+      margin-bottom: 0.4rem;
+      padding-left: 1rem;
+    }
+
+    .competency-col ul {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+
+    .competency-col li {
+      font-size: 0.78rem;
+      color: #2c3a5c;
+      padding: 0.15rem 0;
+      position: relative;
+      padding-left: 1rem;
+    }
+
+    .competency-col li::before {
+      content: "●";
+      position: absolute;
+      left: 0;
+      color: #FF8308;
+      font-weight: 700;
+      font-size: 0.5rem;
+      top: 0.3rem;
+    }
+
+    /* ============================================================
+       EXPERIENCE
+       ============================================================ */
+    .exp-item {
+      margin-bottom: 1rem;
+      position: relative;
+      padding-left: 60px;
+    }
+
+    .exp-item .exp-logo-float {
+      position: absolute;
+      left: 0;
+      top: 2px;
+      width: 50px;
+      height: 50px;
+      object-fit: contain;
+      border-radius: 50%;
+      background: #FFFFFF;
+      padding: 4px;
+      border: 1px solid #e5e7eb;
+    }
+
+    .exp-role {
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: #101A31;
+      margin-bottom: 0.1rem;
+    }
+
+    .exp-company-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 0.2rem 0.3rem;
+      margin-top: 0.05rem;
+      margin-bottom: 0.3rem;
+    }
+
+    .exp-meta {
+      font-size: 0.78rem;
+      font-weight: 400;
+      color: #6B7280;
+    }
+
+    .exp-meta .sep {
+      color: #101A31;
+      font-weight: 700;
+      margin: 0 0.2rem;
+    }
+
+    .exp-meta .dash {
+      color: #6B7280;
+      margin: 0 0.1rem;
+    }
+
+    .exp-meta .date-part {
+      font-weight: 500;
+      color: #101A31;
+    }
+
+    .exp-meta .duration-number {
+      font-weight: 500;
+      color: #101A31;
+    }
+
+    .exp-meta .duration-label {
+      font-weight: 400;
+      color: #6B7280;
+    }
+
+    .exp-desc {
+      font-size: 0.8rem;
+      color: #2c3a5c;
+      line-height: 1.7;
+      padding-left: 0;
+      margin-left: -62px;
+      padding-right: 0;
+      margin-top: 15px;
+      text-align: justify;
+    }
+
+    .exp-desc ul {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+
+    .exp-desc li {
+      padding: 0.1rem 0 0.1rem 1.2rem;
+      position: relative;
+      margin-left: 0;
+    }
+
+    .exp-desc li::before {
+      content: "●";
+      position: absolute;
+      left: 0;
+      color: #101A31;
+      font-weight: 700;
+      font-size: 0.55rem;
+      top: 0.4rem;
+    }
+
+    /* ============================================================
+       EDUCATION
+       ============================================================ */
+    .edu-item {
+      margin-bottom: 0.7rem;
+      position: relative;
+      padding-left: 58px;
+    }
+
+    .edu-item .edu-logo-float {
+      position: absolute;
+      left: 0;
+      top: 2px;
+      width: 48px;
+      height: 48px;
+      object-fit: contain;
+      border-radius: 50%;
+      background: #FFFFFF;
+      padding: 4px;
+      border: 1px solid #e5e7eb;
+    }
+
+    .edu-item .edu-degree {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: #101A31;
+      margin-bottom: 0.1rem;
+    }
+
+    .edu-item .edu-school {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: #101A31;
+      display: block;
+    }
+
+    .edu-item .edu-grade {
+      font-size: 0.8rem;
+      font-weight: 400;
+      color: #6B7280;
+      display: block;
+    }
+
+    .edu-item .edu-grade .value {
+      font-weight: 600;
+      color: #101A31;
+    }
+
+    /* ============================================================
+       SKILLS - TWO COLUMN
+       ============================================================ */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.3rem 2rem;
+    }
+
+    .skills-grid .skills-group {
+      margin-bottom: 0.2rem;
+    }
+
+    .skills-grid .label {
+      font-weight: 700;
+      font-size: 0.75rem;
+      color: #101A31;
+    }
+
+    .skills-grid .tags {
+      font-size: 0.75rem;
+      color: #2c3a5c;
+      text-align: justify;
+    }
+
+    /* ============================================================
+       LANGUAGES
+       ============================================================ */
+    .lang-item {
+      font-size: 0.82rem;
+      color: #2c3a5c;
+      padding: 0.1rem 0;
+    }
+
+    .lang-item .lang-name {
+      font-weight: 600;
+      color: #101A31;
+    }
+
+    /* ============================================================
+       CLICKABLE LINK RULE
+       Default = orange with dotted underline; hover = glow
+       ============================================================ */
+    .exp-company-link,
+    .edu-school a {
+      color: #FF8308;
+      font-size: 0.75rem;
+      font-weight: 600;
+      text-decoration: none;
+      border-bottom: 1px dotted #FF8308;
+      transition: text-shadow 0.3s ease;
+    }
+
+    .exp-company-link:hover,
+    .edu-school a:hover {
+      color: #FF8308;
+      text-shadow: 0 0 10px rgba(255, 131, 8, 0.6);
+    }
+
+    .edu-school a {
+      font-size: 0.82rem;
+    }
+
+    /* ============================================================
+       PRINT
+       ============================================================ */
+    @media print {
+      body {
+        background: #FFFFFF;
+        padding: 0;
+        gap: 0;
+      }
+      .page {
+        width: 100%;
+        min-height: 100vh;
+        padding: 18mm 16mm;
+        box-shadow: none;
+        border: none;
+        margin: 0;
+        page-break-after: avoid;
+        border-radius: 0;
+      }
+      .page:last-child {
+        page-break-after: avoid;
+      }
+      .contact-item .link-text,
+      .exp-company-link,
+      .edu-school a {
+        border-bottom: 0.5px dotted currentColor !important;
+      }
+      .contact-item,
+      .exp-company-link,
+      .edu-school a {
+        color: inherit !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="page">
+
+    <header class="resume-header">
+      <div class="header-right">
+        <div class="name-title">Amna Humair</div>
+        <div class="role-title">HR Assistant</div>
+
+        <div class="contact-row">
+          <a href="https://wa.me/923264425759" target="_blank" rel="noopener" class="contact-item">
+            <span class="icon-svg">
+              <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+            </span>
+            <span class="link-text">+92 326 4425759</span>
+          </a>
+
+          <a href="https://www.linkedin.com/in/amnahumair" target="_blank" rel="noopener" class="contact-item">
+            <span class="icon-svg">
+              <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+            </span>
+            <span class="link-text">linkedin.com/in/amnahumair</span>
+          </a>
+
+          <a href="mailto:amnahumair.work@gmail.com" class="contact-item">
+            <span class="icon-svg">
+              <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
+            </span>
+            <span class="link-text">amnahumair.work@gmail.com</span>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <!-- ===== PROFESSIONAL SUMMARY ===== -->
+    <section class="section">
+      <div class="section-title">Professional Summary</div>
+      <p class="summary-text">
+        HR Assistant with <strong>over five months of hands-on experience</strong> supporting <strong>end-to-end recruitment, candidate tracking, and daily HR operations</strong>. Developed structured Google Sheets databases and Boolean sourcing campaigns that supported talent pipelines across <strong>culinary, software engineering, and operational roles</strong> in multiple regions. Brings a <strong>Computer Science</strong> foundation combined with strong <strong>record-keeping, communication, and confidentiality</strong> practices to support recruitment efficiency and candidate engagement.
+      </p>
+    </section>
+
+    <!-- ===== CORE COMPETENCIES ===== -->
+    <section class="section">
+      <div class="section-title">Core Competencies</div>
+      <div class="competencies-3col">
+        <div class="competency-col">
+          <div class="competency-header">Talent Acquisition</div>
+          <ul>
+            <li>Talent Pipeline Building</li>
+            <li>Boolean Search Techniques</li>
+            <li>Employee Lifecycle Management</li>
+            <li>End-to-End Recruitment</li>
+            <li>Candidate Sourcing</li>
+            <li>Candidate Screening &amp; Evaluation</li>
+          </ul>
+        </div>
+        <div class="competency-col">
+          <div class="competency-header">HR Operations</div>
+          <ul>
+            <li>Payroll Administration</li>
+            <li>Compensation Management</li>
+            <li>OpEx Reporting</li>
+            <li>HR Documentation</li>
+            <li>HR Policy Development</li>
+            <li>HR Database Management</li>
+          </ul>
+        </div>
+        <div class="competency-col">
+          <div class="competency-header">People &amp; Performance</div>
+          <ul>
+            <li>KPI Tracking</li>
+            <li>Performance Appraisals</li>
+            <li>Employee Conflict Resolution</li>
+            <li>Career Development Systems</li>
+            <li>Succession Planning &amp; PIPs</li>
+            <li>Employee Engagement Initiatives</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== PROFESSIONAL EXPERIENCE ===== -->
+    <section class="section">
+      <div class="section-title">Professional Experience</div>
+
+      <!-- MS HR Solutions -->
+      <div class="exp-item">
+        <img src="assets/logos/ms-hr-solutions-logo.png" alt="MS HR Solutions" class="exp-logo-float" onerror="this.style.display='none'" />
+        <div class="exp-role">HR Assistant</div>
+        <div class="exp-company-row">
+          <a href="https://www.linkedin.com/company/ms-hr-solutions" target="_blank" rel="noopener noreferrer" class="exp-company-link">MS HR Solutions</a>
+          <span class="exp-meta">
+            <span class="sep">|</span> <span class="date-part">Feb 2026</span> <span class="dash">–</span> <span class="date-part">Jun 2026</span>
+            <span class="sep">|</span> <span class="duration-text">Loading...</span>
+          </span>
+        </div>
+        <div class="exp-desc">
+          <ul>
+            <li><strong>Talent Sourcing:</strong> Executed targeted Boolean search campaigns across multiple online recruitment platforms and professional networks, building qualified candidate pipelines for culinary, technical, and operational roles across different regions.</li>
+            <li><strong>Candidate Tracking:</strong> Designed and maintained structured, multi-tab Google Sheets databases to organize candidate pools and track job-posting performance, replacing ad-hoc tracking with a single searchable system.</li>
+            <li><strong>Job Posting Management:</strong> Drafted and published detailed job descriptions for culinary, technical, and operational positions, standardizing role requirements across concurrent openings.</li>
+            <li><strong>Recruitment Coordination:</strong> Scheduled interviews and coordinated candidate details with applicants and supervisors, streamlining recruitment workflows and reducing back-and-forth on scheduling.</li>
+            <li><strong>Data Accuracy:</strong> Maintained candidate records and recruitment trackers with strict attention to detail, keeping pipeline data current and reliable for supervisor review.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== TECHNICAL SKILLS ===== -->
+    <section class="section">
+      <div class="section-title">Technical Skills</div>
+      <div class="skills-grid">
+        <div>
+          <div class="skills-group">
+            <span class="label">Employee Lifecycle Management:</span>
+            <span class="tags">End-to-End Recruitment &amp; Talent Acquisition, Job Description Engineering, Boolean Search Logic, Talent Pipeline Building, Candidate Sourcing, Candidate Screening &amp; Evaluation, Employee Onboarding &amp; Offboarding.</span>
+          </div>
+          <div class="skills-group">
+            <span class="label">Financial Operations:</span>
+            <span class="tags">Payroll Processing &amp; Administration, Compensation Management, Compensation Benchmarking, Financial Documentation &amp; Reporting, Operational Expenditure (OpEx) Reporting, Employee Benefits Planning.</span>
+          </div>
+          <div class="skills-group">
+            <span class="label">Performance &amp; Talent Development:</span>
+            <span class="tags">Career Development Systems, Performance Evaluation &amp; Appraisals, KPI Tracking, Performance Improvement Plans (PIP), Succession Planning.</span>
+          </div>
+        </div>
+        <div>
+          <div class="skills-group">
+            <span class="label">HR Compliance:</span>
+            <span class="tags">HR Policy Development &amp; Compliance, Policy Implementation, Organizational Governance, HR Strategy &amp; Documentation.</span>
+          </div>
+          <div class="skills-group">
+            <span class="label">HR Analytics:</span>
+            <span class="tags">Data Management &amp; Analysis, Data-Driven HR Insights &amp; Reporting, Workforce Metrics, Analytics Optimization, System Auditing.</span>
+          </div>
+          <div class="skills-group">
+            <span class="label">Workforce Operations:</span>
+            <span class="tags">Attendance &amp; Leave Management, HR Database Management, Cross-Location Coordination, Employee File Audits, Personnel Administration.</span>
+          </div>
+          <div class="skills-group">
+            <span class="label">Employee Relations:</span>
+            <span class="tags">Employee Relations, Conflict Resolution, Mediation &amp; Negotiation, Employee Engagement Initiatives, Team Leadership.</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== EDUCATION ===== -->
+    <section class="section">
+      <div class="section-title">Education</div>
+
+      <!-- BS Computer Science -->
+      <div class="edu-item">
+        <img src="assets/logos/uaf-okara-logo.png" alt="University of Agriculture Faisalabad, Okara" class="edu-logo-float" onerror="this.style.display='none'" />
+        <div class="edu-degree">BS Computer Science</div>
+        <div class="edu-school">
+          <a href="https://www.uaf.edu.pk/" target="_blank" rel="noopener noreferrer">University of Agriculture Faisalabad, Okara</a>
+        </div>
+        <div class="edu-grade">Current Semester: <span class="value" id="current-semester">3rd</span> Semester &nbsp;|&nbsp; 2025 – Present</div>
+      </div>
+
+      <!-- F.Sc. (Pre-Medical) -->
+      <div class="edu-item">
+        <img src="assets/logos/gpcw-okara-logo.png" alt="Government Postgraduate College for Women, Okara" class="edu-logo-float" onerror="this.style.display='none'" />
+        <div class="edu-degree">F.Sc. (Pre-Medical)</div>
+        <div class="edu-school">Government Postgraduate College for Women, Okara</div>
+        <div class="edu-grade">2023 – 2025</div>
+      </div>
+
+      <!-- Matriculation -->
+      <div class="edu-item">
+        <img src="assets/logos/ali-trust-girls-hs-logo.png" alt="Ali Trust Girls High School, Okara" class="edu-logo-float" onerror="this.style.display='none'" />
+        <div class="edu-degree">Matriculation</div>
+        <div class="edu-school">Ali Trust Girls High School, Okara</div>
+        <div class="edu-grade">2023</div>
+      </div>
+    </section>
+
+    <!-- ===== LANGUAGES ===== -->
+    <section class="section">
+      <div class="section-title">Languages</div>
+      <div class="lang-item"><span class="lang-name">Urdu:</span> Native Proficiency</div>
+      <div class="lang-item"><span class="lang-name">English:</span> Professional Proficiency</div>
+    </section>
+  </div>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+      // ---- Semester auto-update ----
+      // Fall batch: September to January. Spring batch: February to June.
+      // Semester advances on 1 February and again on 1 July.
+      // Semester 1 = Sep 2025 to Jan 2026.
+      function currentSemester(now) {
+        let semester = 1;
+        for (let year = 2026; ; year++) {
+          const feb = new Date(year, 1, 1);
+          const jul = new Date(year, 6, 1);
+          if (feb <= now) semester++; else break;
+          if (jul <= now) semester++; else break;
+        }
+        return semester;
+      }
+
+      function ordinal(n) {
+        const suffix = ['th', 'st', 'nd', 'rd'];
+        const v = n % 100;
+        return n + (suffix[(v - 20) % 10] || suffix[v] || suffix[0]);
+      }
+
+      const semEl = document.getElementById('current-semester');
+      if (semEl) semEl.textContent = ordinal(currentSemester(new Date()));
+
+      // ---- Experience duration (auto-calculated) ----
+      function calculateDuration(startDateStr, endDateStr) {
+        const months = {
+          'Jan': 0, 'Feb': 1, 'Mar': 2, 'Apr': 3, 'May': 4, 'Jun': 5,
+          'Jul': 6, 'Aug': 7, 'Sep': 8, 'Oct': 9, 'Nov': 10, 'Dec': 11
+        };
+
+        function parseDate(dateStr) {
+          const parts = dateStr.trim().split(' ');
+          return { month: months[parts[0]], year: parseInt(parts[1]) };
+        }
+
+        const start = parseDate(startDateStr);
+        let end;
+        if (endDateStr.toLowerCase() === 'present') {
+          const now = new Date();
+          end = { month: now.getMonth(), year: now.getFullYear() };
+        } else {
+          end = parseDate(endDateStr);
+        }
+
+        let totalMonths = (end.year - start.year) * 12 + (end.month - start.month) + 1;
+        if (totalMonths < 1) totalMonths = 1;
+
+        const years = Math.floor(totalMonths / 12);
+        const monthsRemaining = totalMonths % 12;
+
+        if (years > 0 && monthsRemaining > 0) return `${years} yr ${monthsRemaining} mo`;
+        if (years > 0) return `${years} yr`;
+        if (monthsRemaining > 0) return `${monthsRemaining} mo`;
+        return '1 mo';
+      }
+
+      document.querySelectorAll('.exp-item').forEach(item => {
+        const metaSpan = item.querySelector('.exp-meta');
+        if (!metaSpan) return;
+
+        const dateMatch = metaSpan.textContent.match(/(\w{3}\s\d{4})\s*–\s*(\w{3}\s\d{4}|Present)/i);
+        if (!dateMatch) return;
+
+        const duration = calculateDuration(dateMatch[1], dateMatch[2]);
+        const durationText = item.querySelector('.duration-text');
+        if (durationText) {
+          durationText.innerHTML = duration.split(' ').map((part, i) =>
+            i % 2 === 0
+              ? `<span class="duration-number">${part}</span>`
+              : `<span class="duration-label">${part}</span>`
+          ).join(' ');
+        }
+      });
+    });
+  </script>
+
+</body>
+</html>
